@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="/DbProperties (snapshot).java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="/DbProperties (snapshot).java" />
+              <option name="originalContent" value="package payment.config;&#10;&#10;public record DbProperties(String url,&#10;                           String username,&#10;                           String password,&#10;                           int sqlRetryMaxAttempts,&#10;                           long sqlRetryBaseDelayMillis) {&#10;    public static DbProperties fromEnvironment() {&#10;        String defaultUrl = &quot;jdbc:postgresql://localhost:5432/payment_db&quot;;&#10;        String url = System.getenv().getOrDefault(&quot;PAYMENT_DB_URL&quot;, defaultUrl);&#10;        String username = System.getenv().getOrDefault(&quot;PAYMENT_DB_USER&quot;, &quot;postgres&quot;);&#10;        String password = System.getenv().getOrDefault(&quot;PAYMENT_DB_PASSWORD&quot;, &quot;postgres&quot;);&#10;        int maxAttempts = parseIntEnv(&quot;PAYMENT_DB_SQL_RETRY_MAX_ATTEMPTS&quot;, 4);&#10;        long baseDelayMillis = parseLongEnv(&quot;PAYMENT_DB_SQL_RETRY_BASE_DELAY_MS&quot;, 75L);&#10;        return new DbProperties(url, username, password, maxAttempts, baseDelayMillis);&#10;    }&#10;&#10;    private static int parseIntEnv(String key, int defaultValue) {&#10;        try {&#10;            return Integer.parseInt(System.getenv().getOrDefault(key, String.valueOf(defaultValue)));&#10;        } catch (NumberFormatException ignored) {&#10;            return defaultValue;&#10;        }&#10;    }&#10;&#10;    private static long parseLongEnv(String key, long defaultValue) {&#10;        try {&#10;            return Long.parseLong(System.getenv().getOrDefault(key, String.valueOf(defaultValue)));&#10;        } catch (NumberFormatException ignored) {&#10;            return defaultValue;&#10;        }&#10;    }&#10;}&#10;&#10;" />
+              <option name="updatedContent" value="package payment.config;&#10;&#10;public record DbProperties(String url,&#10;                           String username,&#10;                           String password,&#10;                           int sqlRetryMaxAttempts,&#10;                           long sqlRetryBaseDelayMillis) {&#10;    public static DbProperties fromEnvironment() {&#10;        String defaultUrl = &quot;jdbc:postgresql://localhost:5432/payment_db&quot;;&#10;        String url = System.getenv().getOrDefault(&quot;PAYMENT_DB_URL&quot;, defaultUrl);&#10;        String username = System.getenv().getOrDefault(&quot;PAYMENT_DB_USER&quot;, &quot;postgres&quot;);&#10;        String password = System.getenv().getOrDefault(&quot;PAYMENT_DB_PASSWORD&quot;, &quot;postgres&quot;);&#10;        int maxAttempts;&#10;        long baseDelayMillis;&#10;&#10;        try {&#10;            maxAttempts = Integer.parseInt(System.getenv().getOrDefault(&quot;PAYMENT_DB_SQL_RETRY_MAX_ATTEMPTS&quot;, &quot;4&quot;));&#10;        } catch (NumberFormatException ignored) {&#10;            maxAttempts = 4;&#10;        }&#10;&#10;        try {&#10;            baseDelayMillis = Long.parseLong(System.getenv().getOrDefault(&quot;PAYMENT_DB_SQL_RETRY_BASE_DELAY_MS&quot;, &quot;75&quot;));&#10;        } catch (NumberFormatException ignored) {&#10;            baseDelayMillis = 75L;&#10;        }&#10;&#10;        return new DbProperties(url, username, password, maxAttempts, baseDelayMillis);&#10;    }&#10;}&#10;&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
